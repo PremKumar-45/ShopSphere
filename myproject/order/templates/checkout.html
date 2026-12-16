@@ -1,0 +1,44 @@
+{% extends 'main.html' %}
+{% block title %}Checkout – ShopSphere{% endblock %}
+{% block content %}
+<div class="container">
+    <div class="page-head">
+        <nav class="crumbs"><a href="{% url 'cart' %}">Cart</a><span>/</span><b>Checkout</b></nav>
+        <h1>Checkout</h1>
+        <ol class="steps-mini"><li class="done">Cart</li><li class="current">Delivery</li><li>Confirmation</li></ol>
+    </div>
+    <div class="checkout-layout">
+        <section class="checkout-form">
+            <h2>Delivery address</h2>
+            <form action="{% url 'place_order' %}" method="post" novalidate class="stack-form">
+                {% csrf_token %}
+                {% if form.non_field_errors %}<div class="inline-alert">{{ form.non_field_errors }}</div>{% endif %}
+                <div class="form-grid">
+                    {% for f in form %}
+                        <div class="form-group {% if f.name == 'address' %}span-2{% endif %}">
+                            <label for="{{ f.id_for_label }}">{{ f.label }}</label>
+                            {{ f }}
+                            {% for e in f.errors %}<small class="field-error">{{ e }}</small>{% endfor %}
+                        </div>
+                    {% endfor %}
+                </div>
+                <button type="submit" class="btn btn-primary btn-lg btn-block place-order-btn"><svg class="ic"><use href="#i-lock"/></svg> Place order · ₹{{ total|floatformat:"-2g" }}</button>
+                <p class="secure-note">By placing your order you agree to our terms. Payment: Cash on delivery.</p>
+            </form>
+        </section>
+        <aside class="checkout-summary">
+            <h2>Your order</h2>
+            {% for i in cart_items %}
+                <div class="checkout-item">
+                    <img src="{{ i.product.pimage.url }}" alt="">
+                    <div><h3>{{ i.product.pname }}</h3><p>Qty: {{ i.quantity }} × ₹{{ i.product.price|floatformat:"-2g" }}</p></div>
+                    <strong>₹{{ i.subtotal|floatformat:"-2g" }}</strong>
+                </div>
+            {% endfor %}
+            {% if savings %}<div class="summary-row save"><span>You’re saving</span><span>₹{{ savings|floatformat:"-2g" }}</span></div>{% endif %}
+            <div class="summary-row"><span>Delivery</span><span class="free">FREE</span></div>
+            <div class="checkout-total"><span>Grand total</span><strong>₹{{ total|floatformat:"-2g" }}</strong></div>
+        </aside>
+    </div>
+</div>
+{% endblock %}

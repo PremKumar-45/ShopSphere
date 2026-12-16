@@ -1,0 +1,36 @@
+{% extends 'main.html' %}
+{% block title %}Support – ShopSphere{% endblock %}
+{% block content %}
+<div class="container">
+    <div class="page-head page-head-center">
+        <h1>How can we help?</h1>
+        <p class="muted">Find quick answers below or send us a message.</p>
+    </div>
+    <div class="support-layout">
+        <section class="faq">
+            <h2>Frequently asked questions</h2>
+            <details open><summary>How long does delivery take?</summary><p>Most orders arrive within 3–5 working days. Delivery is always free.</p></details>
+            <details><summary>How do I track my order?</summary><p>Open <a href="{% url 'my_orders' %}">My orders</a> and select an order to see a live progress tracker – Pending, Confirmed, Shipped and Delivered.</p></details>
+            <details><summary>Can I cancel an order?</summary><p>Yes. Orders that are still <b>Pending</b> or <b>Confirmed</b> can be cancelled from the order details page. The items go straight back to stock.</p></details>
+            <details><summary>What is your return policy?</summary><p>You can return most items within 7 days of delivery if they are unused and in original packaging. Contact us and we’ll arrange a pick-up.</p></details>
+            <details><summary>I forgot my password. What now?</summary><p>Use the <a href="{% url 'password_reset' %}">forgot password</a> page and we’ll send you a reset link.</p></details>
+            <details><summary>How do I leave a review?</summary><p>Open any product page, scroll to <i>Customer reviews</i>, choose a star rating and post your thoughts. You can edit or delete it any time.</p></details>
+        </section>
+
+        <section class="contact-card" id="contact">
+            <h2>Send us a message</h2>
+            <form method="post" class="stack-form">
+                {% csrf_token %}
+                {% for f in form %}
+                    <div class="form-group">
+                        <label for="{{ f.id_for_label }}">{{ f.label }}</label>
+                        {{ f }}
+                        {% for e in f.errors %}<small class="field-error">{{ e }}</small>{% endfor %}
+                    </div>
+                {% endfor %}
+                <button type="submit" class="btn btn-primary btn-lg btn-block">Send message</button>
+            </form>
+        </section>
+    </div>
+</div>
+{% endblock %}

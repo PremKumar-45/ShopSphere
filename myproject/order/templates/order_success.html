@@ -1,0 +1,26 @@
+{% extends 'main.html' %}
+{% block title %}Order placed – ShopSphere{% endblock %}
+{% block content %}
+<div class="container narrow">
+    <div class="order-success">
+        <div class="success-icon"><svg class="ic"><use href="#i-check"/></svg></div>
+        <h1>Order placed successfully!</h1>
+        <p class="success-message">Thank you for shopping with ShopSphere. We’ve received your order and will confirm it shortly.</p>
+        <div class="success-order-info">
+            <div class="success-head"><h2>Order #{{ order.id }}</h2><span class="status status-{{ order.status_class }}">{{ order.status }}</span></div>
+            {% for i in items %}
+                <div class="mini-item"><img src="{{ i.product.pimage.url }}" alt=""><span>{{ i.product.pname }} <em>× {{ i.quantity }}</em></span><b>₹{{ i.subtotal|floatformat:"-2g" }}</b></div>
+            {% endfor %}
+            <div class="success-total"><span>Total amount</span><strong>₹{{ order.total_amount|floatformat:"-2g" }}</strong></div>
+            <div class="info-grid">
+                <div><span>Deliver to</span><p>{{ order.name }}<br>{{ order.address }}<br>{{ order.city }}, {{ order.state }} – {{ order.pincode }}</p></div>
+                <div><span>Phone</span><p>{{ order.phone }}</p><span>Payment</span><p>Cash on delivery</p></div>
+            </div>
+        </div>
+        <div class="success-actions">
+            <a href="{% url 'order_details' order.id %}" class="btn btn-primary btn-lg">Track this order</a>
+            <a href="{% url 'shop' %}" class="btn btn-outline btn-lg">Continue shopping</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

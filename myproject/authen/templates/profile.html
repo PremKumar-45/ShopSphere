@@ -1,0 +1,44 @@
+{% extends 'main.html' %}
+{% block title %}My profile – ShopSphere{% endblock %}
+{% block content %}
+<div class="container">
+    <div class="profile-grid">
+        <section class="profile-card">
+            <div class="profile-heading">
+                <div class="profile-avatar">{{ request.user.first_name|default:request.user.username|slice:":1"|upper }}</div>
+                <h1>{{ request.user.get_full_name|default:request.user.username }}</h1>
+                <p>@{{ request.user.username }} · Member since {{ request.user.date_joined|date:"M Y" }}</p>
+            </div>
+            <div class="profile-details">
+                <div class="profile-field"><span>First name</span><strong>{{ request.user.first_name|default:"—" }}</strong></div>
+                <div class="profile-field"><span>Last name</span><strong>{{ request.user.last_name|default:"—" }}</strong></div>
+                <div class="profile-field"><span>Email address</span><strong>{{ request.user.email|default:"—" }}</strong></div>
+                <div class="profile-field"><span>Username</span><strong>{{ request.user.username }}</strong></div>
+            </div>
+            <div class="profile-actions">
+                <a href="{% url 'update' %}" class="btn btn-primary">Update profile</a>
+                <a href="{% url 'reset' %}" class="btn btn-outline">Change password</a>
+            </div>
+        </section>
+
+        <section class="profile-side">
+            <div class="stat-grid">
+                <a href="{% url 'my_orders' %}" class="stat"><strong>{{ stats.orders }}</strong><span>Orders</span></a>
+                <a href="{% url 'wishlist' %}" class="stat"><strong>{{ stats.wishlist }}</strong><span>Wishlist</span></a>
+                <a href="{% url 'cart' %}" class="stat"><strong>{{ stats.cart }}</strong><span>In cart</span></a>
+                <div class="stat"><strong>₹{{ stats.spent|floatformat:"-2g" }}</strong><span>Total spent</span></div>
+            </div>
+            <div class="panel">
+                <div class="section-head"><h2>Recent orders</h2><a href="{% url 'my_orders' %}" class="link-more">View all</a></div>
+                {% for o in recent_orders %}
+                    <a href="{% url 'order_details' o.id %}" class="mini-order">
+                        <div class="mini-thumbs">{% for it in o.items.all|slice:":3" %}<img src="{{ it.product.pimage.url }}" alt="">{% endfor %}</div>
+                        <div><strong>Order #{{ o.id }}</strong><small class="muted">{{ o.created_at|date:"d M Y" }} · ₹{{ o.total_amount|floatformat:"-2g" }}</small></div>
+                        <span class="status status-{{ o.status_class }}">{{ o.status }}</span>
+                    </a>
+                {% empty %}<p class="muted">You haven’t placed any orders yet.</p>{% endfor %}
+            </div>
+        </section>
+    </div>
+</div>
+{% endblock %}

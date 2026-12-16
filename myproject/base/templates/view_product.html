@@ -1,0 +1,155 @@
+{% extends 'main.html' %}
+{% block title %}{{ product.pname }} – ShopSphere{% endblock %}
+{% block content %}
+<div class="container">
+    <nav class="crumbs crumbs-pad">
+        <a href="{% url 'home' %}">Home</a><span>/</span>
+        <a href="{% url 'category_display' product.category_id %}">{{ product.category.cname }}</a><span>/</span>
+        <b>{{ product.pname }}</b>
+    </nav>
+
+    <section class="product-details">
+        <div class="product-image">
+            {% if product.discount_percent and product.in_stock %}<span class="tag tag-sale tag-lg">{{ product.discount_percent }}% OFF</span>{% endif %}
+            <img src="{{ product.pimage.url }}" alt="{{ product.pname }}">
+        </div>
+
+        <div class="product-info">
+            <a href="{% url 'category_display' product.category_id %}" class="product-category">{{ product.category.cname }}</a>
+            <h1>{{ product.pname }}</h1>
+
+            <a href="#reviews" class="rating-line rating-line-lg">
+                {% if product.num_reviews %}
+                    <span class="stars" style="--rating:{{ product.avg_score|floatformat:'1u' }}"></span>
+                    <small><b>{{ product.avg_score|floatformat:1 }}</b> · {{ product.num_reviews }} review{{ product.num_reviews|pluralize }}</small>
+                {% else %}<small class="muted">No reviews yet – be the first!</small>{% endif %}
+            </a>
+
+            <div class="detail-price-row">
+                <h2 class="detail-price">₹{{ product.price|floatformat:"-2g" }}</h2>
+                {% if product.discount_percent %}
+                    <s class="mrp mrp-lg">₹{{ product.mrp|floatformat:"-2g" }}</s>
+                    <span class="save-chip">You save ₹{{ product.savings|floatformat:"-2g" }}</span>
+                {% endif %}
+            </div>
+            <p class="tax-note">Inclusive of all taxes · Free delivery</p>
+
+            <p class="detail-description">{{ product.pdescription|linebreaksbr }}</p>
+
+            {% if product.in_stock %}
+                <p class="stock-info {% if product.low_stock %}stock-low{% else %}stock-ok{% endif %}">
+                    <span class="dot"></span>{% if product.low_stock %}Hurry! Only {{ product.stock }} left in stock{% else %}In stock · {{ product.stock }} available{% endif %}
+                </p>
+                <form action="{% url 'add_to_cart' product.id %}" method="post" class="buy-form">
+                    {% csrf_token %}
+                    <div class="qty-picker" data-max="{{ qty_max }}">
+                        <button type="button" data-step="-1" aria-label="Decrease quantity"><svg class="ic ic-sm"><use href="#i-minus"/></svg></button>
+                        <input type="number" name="quantity" value="1" min="1" max="{{ qty_max }}" aria-label="Quantity">
+                        <button type="button" data-step="1" aria-label="Increase quantity"><svg class="ic ic-sm"><use href="#i-plus"/></svg></button>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-lg"><svg class="ic"><use href="#i-cart"/></svg> Add to cart</button>
+                    <button type="submit" name="buy_now" value="1" class="btn btn-dark btn-lg">Buy now</button>
+                </form>
+            {% else %}
+                <p class="stock-info stock-out"><span class="dot"></span>Currently out of stock</p>
+                <div class="buy-form"><button class="btn btn-lg" disabled>Out of stock</button></div>
+            {% endif %}
+
+            {% if request.user.is_authenticated %}
+                <form action="{% url 'wishlist_toggle' product.id %}" method="post" class="wish-form">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-outline {% if in_wishlist %}is-on{% endif %}">
+                        <svg class="ic ic-sm"><use href="#i-heart"/></svg> {% if in_wishlist %}Saved to wishlist{% else %}Add to wishlist{% endif %}
+                    </button>
+                </form>
+            {% else %}
+                <a href="{% url 'login_' %}?next={{ request.get_full_path|urlencode }}" class="btn btn-outline wish-form"><svg class="ic ic-sm"><use href="#i-heart"/></svg> Log in to save</a>
+            {% endif %}
+
+            <ul class="perks">
+                <li><svg class="ic"><use href="#i-truck"/></svg><span><b>Free delivery</b>Arrives in 3–5 working days</span></li>
+                <li><svg class="ic"><use href="#i-return"/></svg><span><b>7-day returns</b>Hassle-free replacement</span></li>
+                <li><svg class="ic"><use href="#i-shield"/></svg><span><b>Genuine product</b>100% authentic guarantee</span></li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- Reviews -->
+    <section class="section reviews" id="reviews">
+        <div class="section-head"><h2>Customer reviews</h2></div>
+        <div class="reviews-layout">
+            <aside class="review-summary">
+                {% if product.num_reviews %}
+                    <div class="big-score">{{ product.avg_score|floatformat:1 }}<small>/ 5</small></div>
+                    <span class="stars stars-lg" style="--rating:{{ product.avg_score|floatformat:'1u' }}"></span>
+                    <p class="muted">Based on {{ product.num_reviews }} review{{ product.num_reviews|pluralize }}</p>
+                    <div class="bars">
+                        {% for b in breakdown %}
+                            <div class="bar-row"><span>{{ b.star }}★</span><div class="bar"><i style="width:{{ b.pct }}%"></i></div><em>{{ b.count }}</em></div>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <div class="big-score">–</div>
+                    <p class="muted">No ratings yet.</p>
+                {% endif %}
+            </aside>
+
+            <div class="review-main">
+                {% if request.user.is_authenticated %}
+                    <form action="{% url 'add_review' product.id %}" method="post" class="review-form">
+                        {% csrf_token %}
+                        <h3>{% if my_review %}Update your review{% else %}Write a review{% endif %}</h3>
+                        <div class="star-input" role="radiogroup" aria-label="Rating">
+                            {% for n in "54321" %}
+                                <input type="radio" id="star{{ n }}" name="rating" value="{{ n }}" {% if my_review.rating|stringformat:"s" == n %}checked{% endif %} required>
+                                <label for="star{{ n }}" title="{{ n }} star{{ n|pluralize }}"><svg class="ic ic-fill"><use href="#i-star"/></svg></label>
+                            {% endfor %}
+                        </div>
+                        <textarea name="comment" rows="3" maxlength="1000" placeholder="Share what you liked or didn’t like (optional)">{{ my_review.comment }}</textarea>
+                        <div class="row-gap">
+                            <button type="submit" class="btn btn-primary btn-sm">{% if my_review %}Update review{% else %}Post review{% endif %}</button>
+                        </div>
+                    </form>
+                    {% if my_review %}
+                        <form action="{% url 'delete_review' product.id %}" method="post" class="inline-form"> {% csrf_token %}
+                            <button type="submit" class="btn btn-ghost btn-sm danger-text" data-confirm="Delete your review?">Delete my review</button>
+                        </form>
+                    {% endif %}
+                {% else %}
+                    <div class="review-login"><a href="{% url 'login_' %}?next={{ request.get_full_path|urlencode }}%23reviews">Log in</a> to write a review.</div>
+                {% endif %}
+
+                <div class="review-list">
+                    {% for r in reviews %}
+                        <article class="review">
+                            <div class="review-avatar">{{ r.user.first_name|default:r.user.username|slice:":1"|upper }}</div>
+                            <div class="review-body">
+                                <header>
+                                    <strong>{{ r.user.first_name|default:r.user.username }}</strong>
+                                    <span class="stars" style="--rating:{{ r.rating }}"></span>
+                                    <time>{{ r.updated_at|date:"d M Y" }}</time>
+                                </header>
+                                {% if r.comment %}<p>{{ r.comment|linebreaksbr }}</p>{% endif %}
+                            </div>
+                        </article>
+                    {% empty %}<p class="muted">No reviews yet. Be the first to share your thoughts.</p>{% endfor %}
+                </div>
+            </div>
+        </div>
+    </section>
+
+    {% if related_products %}
+    <section class="section">
+        <div class="section-head"><h2>Similar products</h2></div>
+        <div class="product-grid">{% for p in related_products %}{% include '_product_card.html' %}{% endfor %}</div>
+    </section>
+    {% endif %}
+
+    {% if recent %}
+    <section class="section">
+        <div class="section-head"><h2>Recently viewed</h2></div>
+        <div class="product-grid">{% for p in recent %}{% include '_product_card.html' %}{% endfor %}</div>
+    </section>
+    {% endif %}
+</div>
+{% endblock %}

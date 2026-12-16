@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff7ed"/><stop offset="1" stop-color="#fed7aa"/></linearGradient>
+<filter id="blur"><feGaussianBlur stdDeviation="6"/></filter>
+</defs>
+<rect width="600" height="600" fill="url(#bg)"/>
+<circle cx="100" cy="90" r="150" fill="#fff" opacity=".28"/>
+<circle cx="520" cy="520" r="190" fill="#fff" opacity=".22"/>
+<ellipse cx="300" cy="515" rx="130" ry="15" fill="#0f172a" opacity=".16" filter="url(#blur)"/>
+
+<defs><radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fde047" stop-opacity=".75"/><stop offset="1" stop-color="#fde047" stop-opacity="0"/></radialGradient></defs>
+<circle cx="300" cy="230" r="210" fill="url(#glow)"/>
+<path d="M205 140 H395 L440 290 H160 Z" fill="#fde68a"/>
+<path d="M205 140 H395 L405 175 H195 Z" fill="#fcd34d" opacity=".7"/>
+<rect x="290" y="290" width="20" height="90" fill="#78350f"/>
+<path d="M232 505 C226 440 244 372 300 372 C356 372 374 440 368 505 Z" fill="#0f766e"/>
+<path d="M250 480 C246 430 258 392 280 382" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" opacity=".3"/>
+<ellipse cx="300" cy="506" rx="76" ry="10" fill="#115e59"/>
+
+</svg>

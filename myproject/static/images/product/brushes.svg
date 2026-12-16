@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3e8ff"/><stop offset="1" stop-color="#e9d5ff"/></linearGradient>
+<filter id="blur"><feGaussianBlur stdDeviation="6"/></filter>
+</defs>
+<rect width="600" height="600" fill="url(#bg)"/>
+<circle cx="100" cy="90" r="150" fill="#fff" opacity=".28"/>
+<circle cx="520" cy="520" r="190" fill="#fff" opacity=".22"/>
+<ellipse cx="300" cy="520" rx="140" ry="15" fill="#0f172a" opacity=".16" filter="url(#blur)"/>
+<g transform="rotate(-24 300 520) translate(300 520) scale(0.95) translate(-300 -520)">
+<path d="M283 520 L292 292 H308 L317 520 Z" fill="#7c3aed"/>
+<rect x="287" y="238" width="26" height="58" rx="4" fill="#cbd5e1"/>
+<rect x="287" y="238" width="8" height="58" fill="#fff" opacity=".4"/>
+<path d="M287 242 C272 196 292 138 300 130 C308 138 328 196 313 242 Z" fill="#fda4af"/>
+</g><g transform="rotate(24 300 520) translate(300 520) scale(0.95) translate(-300 -520)">
+<path d="M283 520 L292 292 H308 L317 520 Z" fill="#be185d"/>
+<rect x="287" y="238" width="26" height="58" rx="4" fill="#cbd5e1"/>
+<rect x="287" y="238" width="8" height="58" fill="#fff" opacity=".4"/>
+<path d="M287 242 C272 196 292 138 300 130 C308 138 328 196 313 242 Z" fill="#fcd34d"/>
+</g><g transform="rotate(0 300 520) translate(300 520) scale(1.08) translate(-300 -520)">
+<path d="M283 520 L292 292 H308 L317 520 Z" fill="#0f172a"/>
+<rect x="287" y="238" width="26" height="58" rx="4" fill="#cbd5e1"/>
+<rect x="287" y="238" width="8" height="58" fill="#fff" opacity=".4"/>
+<path d="M287 242 C272 196 292 138 300 130 C308 138 328 196 313 242 Z" fill="#f9a8d4"/>
+</g>
+</svg>

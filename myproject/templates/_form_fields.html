@@ -1,0 +1,9 @@
+{% if form.non_field_errors %}<div class="inline-alert">{% for e in form.non_field_errors %}{{ e }}<br>{% endfor %}</div>{% endif %}
+{% for f in form %}
+    <div class="form-group">
+        <label for="{{ f.id_for_label }}">{{ f.label }}</label>
+        {{ f }}
+        {% if f.help_text %}<small class="help">{{ f.help_text|safe }}</small>{% endif %}
+        {% for e in f.errors %}<small class="field-error">{{ e }}</small>{% endfor %}
+    </div>
+{% endfor %}

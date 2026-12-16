@@ -1,0 +1,18 @@
+{% extends 'main.html' %}
+{% block title %}Create account – ShopSphere{% endblock %}
+{% block content %}
+<div class="auth-container">
+    <div class="auth-card">
+        <div class="auth-icon"><svg class="ic"><use href="#i-user"/></svg></div>
+        <h1>Create account</h1>
+        <p class="auth-subtitle">Join ShopSphere to save favourites and track orders</p>
+        <form action="" method="post" class="stack-form">
+            {% csrf_token %}
+            
+            {% include '_form_fields.html' %}
+            <button type="submit" class="btn btn-primary btn-lg btn-block">Create account</button>
+        </form>
+        <p class="auth-footer">Already have an account? <a href="{% url 'login_' %}">Log in</a></p>
+    </div>
+</div>
+{% endblock %}

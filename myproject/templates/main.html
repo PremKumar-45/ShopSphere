@@ -1,0 +1,43 @@
+{% load static %}<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}ShopSphere – Shop smarter, live better{% endblock %}</title>
+    <meta name="description" content="ShopSphere – electronics, fashion, sports, beauty and home decor delivered to your door.">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🛍️%3C/text%3E%3C/svg%3E">
+    <script>
+        /* apply the saved theme before first paint to avoid a flash */
+        (function () {
+            try {
+                var t = localStorage.getItem('theme');
+                if (!t && window.matchMedia('(prefers-color-scheme: dark)').matches) t = 'dark';
+                if (t) document.documentElement.setAttribute('data-theme', t);
+            } catch (e) {}
+        })();
+    </script>
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body>
+    {% include 'icons.html' %}
+    {% include 'nav.html' %}
+
+    <div class="toasts" id="toasts" aria-live="polite">
+        {% for m in messages %}
+            <div class="toast toast-{{ m.tags|default:'info' }}" role="status">
+                <span class="toast-text">{{ m }}</span>
+                <button type="button" class="toast-close" aria-label="Dismiss">&times;</button>
+            </div>
+        {% endfor %}
+    </div>
+
+    <main id="main">
+        {% block content %}{% endblock %}
+    </main>
+
+    {% include 'footer.html' %}
+
+    <button type="button" class="to-top" id="toTop" aria-label="Back to top"><svg class="ic"><use href="#i-arrow-up"/></svg></button>
+    <script src="{% static 'script.js' %}"></script>
+</body>
+</html>

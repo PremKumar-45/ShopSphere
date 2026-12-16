@@ -1,0 +1,26 @@
+{% extends 'main.html' %}
+{% block title %}About us – ShopSphere{% endblock %}
+{% block content %}
+<div class="container narrow">
+    <section class="about-hero">
+        <span class="eyebrow">Our story</span>
+        <h1>Shopping that feels <span class="grad-text">effortless.</span></h1>
+        <p>ShopSphere started with a simple idea: great products, honest prices and a checkout you don’t have to think about. We bring together {{ product_count }}+ carefully chosen items across {{ category_count }} categories and deliver them right to your door.</p>
+    </section>
+    <section class="about-stats">
+        <div><strong>{{ product_count }}+</strong><span>Products</span></div>
+        <div><strong>{{ category_count }}</strong><span>Categories</span></div>
+        <div><strong>24h</strong><span>Support replies</span></div>
+        <div><strong>7 days</strong><span>Easy returns</span></div>
+    </section>
+    <section class="values">
+        <div class="value-card"><svg class="ic ic-lg"><use href="#i-shield"/></svg><h3>Quality first</h3><p>Every product is reviewed before it reaches our shelves, so what you see is what you get.</p></div>
+        <div class="value-card"><svg class="ic ic-lg"><use href="#i-truck"/></svg><h3>Fast, free delivery</h3><p>We ship every order free of charge and keep you updated at every step with live order tracking.</p></div>
+        <div class="value-card"><svg class="ic ic-lg"><use href="#i-heart"/></svg><h3>Made around you</h3><p>Wishlists, reviews and recommendations help you find the things you’ll love faster.</p></div>
+    </section>
+    <section class="promo promo-center">
+        <div><h2>Questions? We’re happy to help.</h2><p>Our support team is just a message away.</p></div>
+        <a href="{% url 'support' %}" class="btn btn-light btn-lg">Contact support</a>
+    </section>
+</div>
+{% endblock %}

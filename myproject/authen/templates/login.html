@@ -1,0 +1,18 @@
+{% extends 'main.html' %}
+{% block title %}Welcome back – ShopSphere{% endblock %}
+{% block content %}
+<div class="auth-container">
+    <div class="auth-card">
+        <div class="auth-icon"><svg class="ic"><use href="#i-user"/></svg></div>
+        <h1>Welcome back</h1>
+        <p class="auth-subtitle">Log in to your ShopSphere account</p>
+        <form action="" method="post" class="stack-form">
+            {% csrf_token %}
+            {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+            {% include '_form_fields.html' %}
+            <button type="submit" class="btn btn-primary btn-lg btn-block">Log in</button>
+        </form>
+        <p class="auth-footer">New here? <a href="{% url 'register' %}">Create an account</a> · <a href="{% url 'password_reset' %}">Forgot password?</a></p>
+    </div>
+</div>
+{% endblock %}

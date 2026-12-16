@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#dcfce7"/><stop offset="1" stop-color="#bbf7d0"/></linearGradient>
+<filter id="blur"><feGaussianBlur stdDeviation="6"/></filter>
+</defs>
+<rect width="600" height="600" fill="url(#bg)"/>
+<circle cx="100" cy="90" r="150" fill="#fff" opacity=".28"/>
+<circle cx="520" cy="520" r="190" fill="#fff" opacity=".22"/>
+<ellipse cx="300" cy="540" rx="130" ry="15" fill="#0f172a" opacity=".16" filter="url(#blur)"/>
+
+<rect x="232" y="70" width="136" height="170" rx="34" fill="#334155"/>
+<rect x="232" y="360" width="136" height="170" rx="34" fill="#334155"/>
+<g fill="#1e293b"><circle cx="300" cy="460" r="6"/><circle cx="300" cy="485" r="6"/><circle cx="300" cy="510" r="6"/></g>
+<rect x="408" y="268" width="16" height="44" rx="7" fill="#475569"/>
+<rect x="182" y="195" width="236" height="210" rx="58" fill="#0f172a"/>
+<rect x="198" y="210" width="204" height="180" rx="46" fill="#020617"/>
+<circle cx="300" cy="300" r="66" fill="none" stroke="#14532d" stroke-width="12"/>
+<circle cx="300" cy="300" r="66" fill="none" stroke="#22c55e" stroke-width="12" stroke-linecap="round" stroke-dasharray="270 415" transform="rotate(-90 300 300)"/>
+<text x="300" y="312" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="38" font-weight="700" fill="#fff">10:09</text>
+<text x="300" y="338" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#86efac">TUE 14</text>
+<path d="M215 230 Q230 218 270 216" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none" opacity=".25"/>
+
+</svg>

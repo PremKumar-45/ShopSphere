@@ -1,0 +1,91 @@
+{% extends 'main.html' %}
+{% block content %}
+
+<section class="hero">
+    <div class="container hero-inner">
+        <div class="hero-copy">
+            <span class="eyebrow">New season · New arrivals</span>
+            <h1>Everything you love,<br><span class="grad-text">delivered to your door.</span></h1>
+            <p>Discover {{ product_count }}+ hand-picked products across electronics, fashion, fitness, beauty and home decor – with free delivery and easy returns.</p>
+            <div class="hero-cta">
+                <a href="{% url 'shop' %}" class="btn btn-primary btn-lg">Shop now</a>
+                <a href="#deals" class="btn btn-light btn-lg">See today’s deals</a>
+            </div>
+            <ul class="hero-stats">
+                <li><strong>{{ product_count }}+</strong><span>Products</span></li>
+                <li><strong>Free</strong><span>Delivery</span></li>
+                <li><strong>7 days</strong><span>Easy returns</span></li>
+            </ul>
+        </div>
+        <div class="hero-visual" aria-hidden="true">
+            {% for p in hero_products %}
+                <a href="{% url 'product_view' p.id %}" class="hero-card hero-card-{{ forloop.counter }}" tabindex="-1">
+                    <img src="{{ p.pimage.url }}" alt="">
+                    <span>{{ p.pname|truncatechars:22 }}</span>
+                    <b>₹{{ p.price|floatformat:"-2g" }}</b>
+                </a>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="trust container">
+    <div class="trust-item"><svg class="ic"><use href="#i-truck"/></svg><div><strong>Free delivery</strong><span>On every order</span></div></div>
+    <div class="trust-item"><svg class="ic"><use href="#i-return"/></svg><div><strong>7-day returns</strong><span>No questions asked</span></div></div>
+    <div class="trust-item"><svg class="ic"><use href="#i-shield"/></svg><div><strong>Secure checkout</strong><span>Your data is safe</span></div></div>
+    <div class="trust-item"><svg class="ic"><use href="#i-chat"/></svg><div><strong>Friendly support</strong><span>We reply within 24h</span></div></div>
+</section>
+
+<div class="container">
+    <section class="section">
+        <div class="section-head"><h2>Shop by category</h2><a href="{% url 'shop' %}" class="link-more">Browse all <svg class="ic ic-sm"><use href="#i-chevron"/></svg></a></div>
+        <div class="category-grid">
+            {% for i in category %}
+                <a href="{% url 'category_display' i.id %}" class="category-card">
+                    {% if i.cimage %}<img src="{{ i.cimage.url }}" alt="{{ i.cname }}" loading="lazy">{% else %}<span class="category-fallback">{{ i.cname|slice:":1" }}</span>{% endif %}
+                    <span class="category-name">{{ i.cname }}</span>
+                </a>
+            {% endfor %}
+        </div>
+    </section>
+
+    {% if deals %}
+    <section class="section" id="deals">
+        <div class="section-head"><h2>🔥 Today’s deals</h2><a href="{% url 'shop' %}?sort=price_low" class="link-more">More deals <svg class="ic ic-sm"><use href="#i-chevron"/></svg></a></div>
+        <div class="product-grid">{% for p in deals %}{% include '_product_card.html' %}{% endfor %}</div>
+    </section>
+    {% endif %}
+
+    <section class="promo">
+        <div>
+            <span class="eyebrow eyebrow-light">Members only</span>
+            <h2>Save products you love, check out in a click.</h2>
+            <p>Create a free account to build a wishlist, track orders and review the things you buy.</p>
+        </div>
+        {% if request.user.is_authenticated %}
+            <a href="{% url 'wishlist' %}" class="btn btn-light btn-lg">Open my wishlist</a>
+        {% else %}
+            <a href="{% url 'register' %}" class="btn btn-light btn-lg">Create free account</a>
+        {% endif %}
+    </section>
+
+    <section class="section">
+        <div class="section-head"><h2>New arrivals</h2><a href="{% url 'shop' %}" class="link-more">View all <svg class="ic ic-sm"><use href="#i-chevron"/></svg></a></div>
+        <div class="product-grid">{% for p in new_arrivals %}{% include '_product_card.html' %}{% endfor %}</div>
+    </section>
+
+    {% if top_rated %}
+    <section class="section">
+        <div class="section-head"><h2>⭐ Customer favourites</h2></div>
+        <div class="product-grid">{% for p in top_rated %}{% include '_product_card.html' %}{% endfor %}</div>
+    </section>
+    {% endif %}
+
+    {% if recent %}
+    <section class="section">
+        <div class="section-head"><h2>Recently viewed</h2></div>
+        <div class="product-grid">{% for p in recent %}{% include '_product_card.html' %}{% endfor %}</div>
+    </section>
+    {% endif %}
+</div>
+{% endblock %}

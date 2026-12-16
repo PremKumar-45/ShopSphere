@@ -1,0 +1,19 @@
+<form method="get" class="filter-bar" id="filterForm">
+    {% if q %}<input type="hidden" name="search" value="{{ q }}">{% endif %}
+    <div class="filter-count"><strong>{{ total }}</strong> product{{ total|pluralize }}</div>
+    <label class="field-inline">
+        <span>Sort by</span>
+        <select name="sort" data-autosubmit>
+            {% for key, label in sort_options %}<option value="{{ key }}" {% if key == sort %}selected{% endif %}>{{ label }}</option>{% endfor %}
+        </select>
+    </label>
+    <label class="field-inline">
+        <span>Price ₹</span>
+        <input type="number" name="min" min="0" placeholder="Min" value="{{ min_price }}">
+        <i>–</i>
+        <input type="number" name="max" min="0" placeholder="Max" value="{{ max_price }}">
+    </label>
+    <label class="check-inline"><input type="checkbox" name="stock" value="1" {% if in_stock %}checked{% endif %} data-autosubmit> In stock only</label>
+    <button type="submit" class="btn btn-dark btn-sm">Apply</button>
+    {% if filters_active or sort != 'new' %}<a href="?{% if q %}search={{ q|urlencode }}{% endif %}" class="btn btn-ghost btn-sm">Reset</a>{% endif %}
+</form>

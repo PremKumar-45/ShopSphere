@@ -1,0 +1,73 @@
+<div class="topbar">
+    <span><svg class="ic ic-sm"><use href="#i-truck"/></svg> Free delivery on every order</span>
+    <span class="hide-sm"><svg class="ic ic-sm"><use href="#i-return"/></svg> 7-day easy returns</span>
+    <span class="hide-sm"><svg class="ic ic-sm"><use href="#i-shield"/></svg> 100% secure shopping</span>
+</div>
+<header class="site-header">
+    <nav class="nav">
+        <button type="button" class="icon-btn nav-burger" id="navBurger" aria-label="Open menu" aria-expanded="false">
+            <svg class="ic"><use href="#i-menu"/></svg>
+        </button>
+
+        <a href="{% url 'home' %}" class="brand" aria-label="ShopSphere home">
+            <span class="brand-mark">S</span><span class="brand-name">Shop<b>Sphere</b></span>
+        </a>
+
+        <form action="{% url 'search_products' %}" class="nav-search" role="search">
+            <svg class="ic"><use href="#i-search"/></svg>
+            <input type="search" name="search" value="{{ q|default:'' }}" placeholder="Search for products, brands and more…" aria-label="Search products" autocomplete="off">
+            <button type="submit">Search</button>
+        </form>
+
+        <div class="nav-links" id="navLinks">
+            <a href="{% url 'home' %}" class="nav-link {% if request.resolver_match.url_name == 'home' %}active{% endif %}">Home</a>
+            <a href="{% url 'shop' %}" class="nav-link {% if request.resolver_match.url_name == 'shop' %}active{% endif %}">Shop</a>
+            <a href="{% url 'support' %}" class="nav-link {% if request.resolver_match.url_name == 'support' %}active{% endif %}">Support</a>
+            <a href="{% url 'about' %}" class="nav-link {% if request.resolver_match.url_name == 'about' %}active{% endif %}">About us</a>
+        </div>
+
+        <div class="nav-actions">
+            <button type="button" class="icon-btn" id="themeToggle" aria-label="Toggle dark mode" title="Toggle dark mode">
+                <svg class="ic theme-moon"><use href="#i-moon"/></svg>
+                <svg class="ic theme-sun"><use href="#i-sun"/></svg>
+            </button>
+
+            {% if request.user.is_authenticated %}
+                <a href="{% url 'wishlist' %}" class="icon-btn" aria-label="Wishlist" title="Wishlist">
+                    <svg class="ic"><use href="#i-heart"/></svg>
+                    {% if wishlist_count %}<span class="badge">{{ wishlist_count }}</span>{% endif %}
+                </a>
+                <a href="{% url 'cart' %}" class="icon-btn" aria-label="Cart" title="Cart">
+                    <svg class="ic"><use href="#i-cart"/></svg>
+                    {% if cart_count %}<span class="badge badge-accent">{{ cart_count }}</span>{% endif %}
+                </a>
+                <div class="user-menu">
+                    <button type="button" class="user-btn" aria-haspopup="true" aria-expanded="false">
+                        <span class="avatar-sm">{{ request.user.first_name|default:request.user.username|slice:":1"|upper }}</span>
+                        <span class="hide-md">{{ request.user.first_name|default:request.user.username }}</span>
+                    </button>
+                    <div class="user-dropdown">
+                        <a href="{% url 'profile' %}"><svg class="ic ic-sm"><use href="#i-user"/></svg> My profile</a>
+                        <a href="{% url 'my_orders' %}"><svg class="ic ic-sm"><use href="#i-package"/></svg> My orders</a>
+                        <a href="{% url 'wishlist' %}"><svg class="ic ic-sm"><use href="#i-heart"/></svg> Wishlist</a>
+                        <a href="{% url 'cart' %}"><svg class="ic ic-sm"><use href="#i-cart"/></svg> Cart</a>
+                        <hr>
+                        <a href="{% url 'logout_' %}" class="danger"><svg class="ic ic-sm"><use href="#i-logout"/></svg> Log out</a>
+                    </div>
+                </div>
+            {% else %}
+                <a href="{% url 'login_' %}" class="btn btn-ghost btn-sm">Log in</a>
+                <a href="{% url 'register' %}" class="btn btn-primary btn-sm">Sign up</a>
+            {% endif %}
+        </div>
+    </nav>
+
+    <div class="cat-strip">
+        <div class="container cat-strip-inner">
+            <a href="{% url 'shop' %}" class="cat-pill">All products</a>
+            {% for c in nav_categories %}
+                <a href="{% url 'category_display' c.id %}" class="cat-pill">{{ c.cname }}</a>
+            {% endfor %}
+        </div>
+    </div>
+</header>

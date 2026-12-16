@@ -1,0 +1,16 @@
+{% extends 'main.html' %}
+{% block title %}My wishlist – ShopSphere{% endblock %}
+{% block content %}
+<div class="container">
+    <div class="page-head">
+        <nav class="crumbs"><a href="{% url 'home' %}">Home</a><span>/</span><b>Wishlist</b></nav>
+        <h1>My wishlist</h1>
+        <p class="muted">{{ products|length }} saved item{{ products|length|pluralize }}</p>
+    </div>
+    {% if products %}
+        <div class="product-grid">{% for p in products %}{% include '_product_card.html' %}{% endfor %}</div>
+    {% else %}
+        <div class="empty-state"><div class="empty-icon">♡</div><h2>Your wishlist is empty</h2><p>Tap the heart on any product to save it for later.</p><a href="{% url 'shop' %}" class="btn btn-primary">Start exploring</a></div>
+    {% endif %}
+</div>
+{% endblock %}

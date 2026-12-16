@@ -1,0 +1,44 @@
+<footer class="footer">
+    <div class="container footer-grid">
+        <div class="footer-about">
+            <a href="{% url 'home' %}" class="brand brand-light"><span class="brand-mark">S</span><span class="brand-name">Shop<b>Sphere</b></span></a>
+            <p>Your one-stop destination for electronics, fashion, fitness, beauty and home decor – great products, honest prices and doorstep delivery.</p>
+        </div>
+        <div>
+            <h4>Shop</h4>
+            <ul>
+                <li><a href="{% url 'shop' %}">All products</a></li>
+                {% for c in nav_categories %}<li><a href="{% url 'category_display' c.id %}">{{ c.cname }}</a></li>{% endfor %}
+            </ul>
+        </div>
+        <div>
+            <h4>Account</h4>
+            <ul>
+                {% if request.user.is_authenticated %}
+                    <li><a href="{% url 'profile' %}">My profile</a></li>
+                    <li><a href="{% url 'my_orders' %}">My orders</a></li>
+                    <li><a href="{% url 'wishlist' %}">Wishlist</a></li>
+                    <li><a href="{% url 'cart' %}">Cart</a></li>
+                {% else %}
+                    <li><a href="{% url 'login_' %}">Log in</a></li>
+                    <li><a href="{% url 'register' %}">Create account</a></li>
+                    <li><a href="{% url 'password_reset' %}">Forgot password</a></li>
+                {% endif %}
+            </ul>
+        </div>
+        <div>
+            <h4>Help</h4>
+            <ul>
+                <li><a href="{% url 'support' %}">Support &amp; FAQ</a></li>
+                <li><a href="{% url 'about' %}">About ShopSphere</a></li>
+                <li><a href="{% url 'support' %}#contact">Contact us</a></li>
+            </ul>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <div class="container footer-bottom-inner">
+            <span>&copy; {% now "Y" %} ShopSphere. All rights reserved.</span>
+            <span>Made with Django &middot; Secure checkout &middot; Free delivery</span>
+        </div>
+    </div>
+</footer>

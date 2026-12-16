@@ -1,0 +1,23 @@
+{% extends 'main.html' %}
+{% block title %}{{ category.cname }} – ShopSphere{% endblock %}
+{% block content %}
+<div class="container">
+    <section class="cat-hero" {% if category.cimage %}style="--cat-img:url('{{ category.cimage.url }}')"{% endif %}>
+        <div class="cat-hero-inner">
+            <nav class="crumbs crumbs-light"><a href="{% url 'home' %}">Home</a><span>/</span><b>{{ category.cname }}</b></nav>
+            <h1>{{ category.cname }}</h1>
+            <p>{{ total }} product{{ total|pluralize }} to explore</p>
+        </div>
+    </section>
+    <div class="chips">
+        <a href="{% url 'shop' %}" class="chip">All</a>
+        {% for c in categories %}<a href="{% url 'category_display' c.id %}" class="chip {% if c.id == category.id %}active{% endif %}">{{ c.cname }}</a>{% endfor %}
+    </div>
+    {% include '_filters.html' %}
+    <div class="product-grid">
+        {% for p in products %}{% include '_product_card.html' %}
+        {% empty %}<div class="empty-state"><h2>Nothing here yet</h2><p>No products match your filters in this category.</p><a href="{% url 'category_display' category.id %}" class="btn btn-primary">Reset filters</a></div>{% endfor %}
+    </div>
+    {% include '_pagination.html' %}
+</div>
+{% endblock %}

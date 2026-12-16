@@ -1,0 +1,52 @@
+{% extends 'main.html' %}
+{% block title %}Order #{{ order.id }} – ShopSphere{% endblock %}
+{% block content %}
+<div class="container">
+    <div class="page-head">
+        <nav class="crumbs"><a href="{% url 'my_orders' %}">My orders</a><span>/</span><b>Order #{{ order.id }}</b></nav>
+        <div class="head-row"><h1>Order #{{ order.id }}</h1><span class="status status-{{ order.status_class }} status-lg">{{ order.status }}</span></div>
+        <p class="muted">Placed on {{ order.created_at|date:"d M Y, h:i A" }}</p>
+    </div>
+
+    {% if order.status == 'Cancelled' %}
+        <div class="cancel-banner">This order was cancelled. The items have been returned to stock.</div>
+    {% else %}
+        <ol class="tracker">
+            {% for s in steps %}
+                <li class="track-{{ s.state }}"><span class="track-dot">{% if s.state == 'done' %}<svg class="ic ic-sm"><use href="#i-check"/></svg>{% else %}{{ forloop.counter }}{% endif %}</span><span class="track-name">{{ s.name }}</span></li>
+            {% endfor %}
+        </ol>
+    {% endif %}
+
+    <div class="order-details-layout">
+        <section class="ordered-products">
+            <h2>Items ({{ units }})</h2>
+            {% for i in products %}
+                <div class="ordered-product-card">
+                    <a href="{% url 'product_view' i.product.id %}"><img src="{{ i.product.pimage.url }}" alt=""></a>
+                    <div><h3><a href="{% url 'product_view' i.product.id %}">{{ i.product.pname }}</a></h3><p>₹{{ i.price|floatformat:"-2g" }} × {{ i.quantity }}</p></div>
+                    <strong>₹{{ i.subtotal|floatformat:"-2g" }}</strong>
+                </div>
+            {% empty %}<p>No products found.</p>{% endfor %}
+            <div class="order-grand-total"><span>Grand total</span><strong>₹{{ order.total_amount|floatformat:"-2g" }}</strong></div>
+        </section>
+
+        <aside class="delivery-card">
+            <h2>Delivery information</h2>
+            <div class="delivery-info">
+                <p><span>Name</span>{{ order.name }}</p>
+                <p><span>Phone</span>{{ order.phone }}</p>
+                <p><span>Address</span>{{ order.address }}<br>{{ order.city }}, {{ order.state }} – {{ order.pincode }}</p>
+                <p><span>Payment</span>Cash on delivery</p>
+            </div>
+            <div class="order-actions">
+                <form action="{% url 'reorder' order.id %}" method="post">{% csrf_token %}<button type="submit" class="btn btn-primary btn-block">Buy again</button></form>
+                {% if order.can_cancel %}
+                    <form action="{% url 'cancel_order' order.id %}" method="post">{% csrf_token %}<button type="submit" class="btn btn-danger-outline btn-block" data-confirm="Cancel order #{{ order.id }}? This cannot be undone.">Cancel order</button></form>
+                {% endif %}
+                <a href="{% url 'my_orders' %}" class="btn btn-outline btn-block">Back to my orders</a>
+            </div>
+        </aside>
+    </div>
+</div>
+{% endblock %}

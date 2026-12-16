@@ -1,0 +1,47 @@
+<article class="product-card">
+    <div class="pc-media">
+        <a href="{% url 'product_view' p.id %}" class="pc-img" aria-label="{{ p.pname }}">
+            <img src="{{ p.pimage.url }}" alt="{{ p.pname }}" loading="lazy">
+        </a>
+        <div class="pc-badges">
+            {% if not p.in_stock %}<span class="tag tag-out">Out of stock</span>
+            {% elif p.discount_percent %}<span class="tag tag-sale">{{ p.discount_percent }}% OFF</span>{% endif %}
+            {% if p.low_stock %}<span class="tag tag-low">Only {{ p.stock }} left</span>{% endif %}
+        </div>
+        {% if request.user.is_authenticated %}
+            <form action="{% url 'wishlist_toggle' p.id %}" method="post" class="pc-wish">
+                {% csrf_token %}
+                <input type="hidden" name="next" value="{{ request.get_full_path }}">
+                <button type="submit" class="wish-btn {% if p.id in wishlist_ids %}is-on{% endif %}" aria-label="{% if p.id in wishlist_ids %}Remove from wishlist{% else %}Add to wishlist{% endif %}" title="Wishlist">
+                    <svg class="ic"><use href="#i-heart"/></svg>
+                </button>
+            </form>
+        {% else %}
+            <a href="{% url 'login_' %}?next={{ request.get_full_path|urlencode }}" class="wish-btn pc-wish" aria-label="Log in to save to wishlist" title="Log in to save"><svg class="ic"><use href="#i-heart"/></svg></a>
+        {% endif %}
+    </div>
+    <div class="pc-body">
+        <a class="pc-cat" href="{% url 'category_display' p.category_id %}">{{ p.category.cname }}</a>
+        <h3 class="pc-title"><a href="{% url 'product_view' p.id %}">{{ p.pname }}</a></h3>
+        {% if p.num_reviews %}
+            <div class="rating-line"><span class="stars" style="--rating:{{ p.avg_score|floatformat:'1u' }}"></span><small>{{ p.avg_score|floatformat:1 }} ({{ p.num_reviews }})</small></div>
+        {% else %}
+            <div class="rating-line"><small class="muted">No reviews yet</small></div>
+        {% endif %}
+        <div class="price-row">
+            <span class="price">₹{{ p.price|floatformat:"-2g" }}</span>
+            {% if p.discount_percent %}<s class="mrp">₹{{ p.mrp|floatformat:"-2g" }}</s>{% endif %}
+        </div>
+        <div class="pc-actions">
+            {% if p.in_stock %}
+                <form action="{% url 'add_to_cart' p.id %}" method="post">
+                    {% csrf_token %}
+                    <input type="hidden" name="next" value="{{ request.get_full_path }}">
+                    <button type="submit" class="btn btn-primary btn-block"><svg class="ic ic-sm"><use href="#i-cart"/></svg> Add to cart</button>
+                </form>
+            {% else %}
+                <a href="{% url 'product_view' p.id %}" class="btn btn-outline btn-block">View details</a>
+            {% endif %}
+        </div>
+    </div>
+</article>

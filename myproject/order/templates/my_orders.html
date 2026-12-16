@@ -1,0 +1,42 @@
+{% extends 'main.html' %}
+{% block title %}My orders – ShopSphere{% endblock %}
+{% block content %}
+<div class="container narrow">
+    <div class="page-head">
+        <nav class="crumbs"><a href="{% url 'home' %}">Home</a><span>/</span><b>My orders</b></nav>
+        <h1>My orders</h1>
+    </div>
+    <div class="chips">
+        <a href="?status=all" class="chip {% if status == 'all' %}active{% endif %}">All</a>
+        <a href="?status=active" class="chip {% if status == 'active' %}active{% endif %}">In progress</a>
+        <a href="?status=Delivered" class="chip {% if status == 'Delivered' %}active{% endif %}">Delivered</a>
+        <a href="?status=Cancelled" class="chip {% if status == 'Cancelled' %}active{% endif %}">Cancelled</a>
+    </div>
+    <div class="orders-list">
+        {% for o in orders %}
+        <article class="order-card">
+            <header class="order-card-header">
+                <div><h2>Order #{{ o.id }}</h2><small class="muted">Placed on {{ o.created_at|date:"d M Y" }}</small></div>
+                <span class="status status-{{ o.status_class }}">{{ o.status }}</span>
+            </header>
+            <div class="order-thumbs">
+                {% for it in o.items.all|slice:":4" %}<img src="{{ it.product.pimage.url }}" alt="{{ it.product.pname }}" title="{{ it.product.pname }}">{% endfor %}
+                {% if o.items.all|length > 4 %}<span class="more">+{{ o.items.all|length|add:"-4" }}</span>{% endif %}
+                <div class="order-names">{% for it in o.items.all|slice:":2" %}{{ it.product.pname }}{% if not forloop.last %}, {% endif %}{% endfor %}{% if o.items.all|length > 2 %} …{% endif %}</div>
+            </div>
+            <footer class="order-card-footer">
+                <div><span class="muted">Total</span> <strong>₹{{ o.total_amount|floatformat:"-2g" }}</strong></div>
+                <a href="{% url 'order_details' o.id %}" class="btn btn-dark btn-sm">View details</a>
+            </footer>
+        </article>
+        {% empty %}
+        <div class="empty-state">
+            <div class="empty-icon">📦</div>
+            <h2>No orders here</h2>
+            <p>{% if status == 'all' %}Your placed orders will appear here.{% else %}No orders match this filter.{% endif %}</p>
+            <a href="{% url 'shop' %}" class="btn btn-primary">Start shopping</a>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

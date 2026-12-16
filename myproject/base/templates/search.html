@@ -1,0 +1,22 @@
+{% extends 'main.html' %}
+{% block title %}{% if q %}Results for “{{ q }}”{% else %}Search{% endif %} – ShopSphere{% endblock %}
+{% block content %}
+<div class="container">
+    <div class="page-head">
+        <nav class="crumbs"><a href="{% url 'home' %}">Home</a><span>/</span><b>Search</b></nav>
+        <h1>{% if q %}Results for “{{ q }}”{% else %}Search products{% endif %}</h1>
+    </div>
+    {% if q %}
+        {% include '_filters.html' %}
+        <div class="product-grid">
+            {% for p in products %}{% include '_product_card.html' %}
+            {% empty %}
+                <div class="empty-state"><h2>No products found</h2><p>We couldn’t find anything for “{{ q }}”. Check the spelling or try a more general word.</p><a href="{% url 'shop' %}" class="btn btn-primary">Browse all products</a></div>
+            {% endfor %}
+        </div>
+        {% include '_pagination.html' %}
+    {% else %}
+        <div class="empty-state"><h2>What are you looking for?</h2><p>Type a product, category or keyword in the search bar above.</p><a href="{% url 'shop' %}" class="btn btn-primary">Browse all products</a></div>
+    {% endif %}
+</div>
+{% endblock %}

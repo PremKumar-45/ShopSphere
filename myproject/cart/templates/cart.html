@@ -1,0 +1,72 @@
+{% extends 'main.html' %}
+{% block title %}My cart – ShopSphere{% endblock %}
+{% block content %}
+<div class="container">
+    <div class="page-head">
+        <nav class="crumbs"><a href="{% url 'home' %}">Home</a><span>/</span><b>Cart</b></nav>
+        <h1>My shopping cart</h1>
+        {% if cart_items %}<p class="muted">{{ total_units }} item{{ total_units|pluralize }} in your cart</p>{% endif %}
+    </div>
+
+    {% if cart_items %}
+    <div class="cart-layout">
+        <div class="cart-items">
+            {% for i in cart_items %}
+            <article class="cart-card {% if not i.available %}is-problem{% endif %}">
+                <a href="{% url 'product_view' i.product.id %}" class="cart-image"><img src="{{ i.product.pimage.url }}" alt="{{ i.product.pname }}"></a>
+                <div class="cart-info">
+                    <div class="cart-top">
+                        <div>
+                            <span class="pc-cat">{{ i.product.category.cname }}</span>
+                            <h2><a href="{% url 'product_view' i.product.id %}">{{ i.product.pname }}</a></h2>
+                        </div>
+                        <strong class="cart-subtotal">₹{{ i.subtotal|floatformat:"-2g" }}</strong>
+                    </div>
+                    <p class="cart-price">₹{{ i.product.price|floatformat:"-2g" }} each
+                        {% if i.product.discount_percent %}<s class="mrp">₹{{ i.product.mrp|floatformat:"-2g" }}</s><span class="tag tag-sale">{{ i.product.discount_percent }}% OFF</span>{% endif %}
+                    </p>
+                    {% if not i.available %}
+                        <p class="inline-alert">{% if i.product.stock == 0 %}This item is out of stock.{% else %}Only {{ i.product.stock }} left – please reduce the quantity.{% endif %}</p>
+                    {% endif %}
+                    <div class="cart-controls">
+                        <div class="quantity-control">
+                            <form action="{% url 'decrement' i.id %}" method="post">{% csrf_token %}<button type="submit" aria-label="Decrease quantity"><svg class="ic ic-sm"><use href="#i-minus"/></svg></button></form>
+                            <span>{{ i.quantity }}</span>
+                            <form action="{% url 'increment' i.id %}" method="post">{% csrf_token %}<button type="submit" aria-label="Increase quantity"><svg class="ic ic-sm"><use href="#i-plus"/></svg></button></form>
+                        </div>
+                        <form action="{% url 'move_to_wishlist' i.id %}" method="post">{% csrf_token %}<button type="submit" class="link-btn"><svg class="ic ic-sm"><use href="#i-heart"/></svg> Save for later</button></form>
+                        <form action="{% url 'remove' i.id %}" method="post">{% csrf_token %}<button type="submit" class="link-btn danger-text"><svg class="ic ic-sm"><use href="#i-trash"/></svg> Remove</button></form>
+                    </div>
+                </div>
+            </article>
+            {% endfor %}
+            <form action="{% url 'clear_cart' %}" method="post" class="clear-row">{% csrf_token %}
+                <button type="submit" class="link-btn danger-text" data-confirm="Remove everything from your cart?">Clear cart</button>
+            </form>
+        </div>
+
+        <aside class="cart-summary">
+            <h2>Order summary</h2>
+            <div class="summary-row"><span>Items ({{ total_units }})</span><span>₹{{ grand_total|floatformat:"-2g" }}</span></div>
+            {% if savings %}<div class="summary-row save"><span>You’re saving</span><span>− ₹{{ savings|floatformat:"-2g" }}</span></div>{% endif %}
+            <div class="summary-row"><span>Delivery</span><span class="free">FREE</span></div>
+            <div class="summary-row total"><span>Grand total</span><strong>₹{{ grand_total|floatformat:"-2g" }}</strong></div>
+            {% if has_problem %}
+                <button class="btn btn-lg btn-block" disabled>Fix cart issues to continue</button>
+            {% else %}
+                <a href="{% url 'checkout' %}" class="btn btn-primary btn-lg btn-block">Proceed to checkout</a>
+            {% endif %}
+            <a href="{% url 'shop' %}" class="btn btn-outline btn-block">Continue shopping</a>
+            <p class="secure-note"><svg class="ic ic-sm"><use href="#i-lock"/></svg> Safe and secure checkout</p>
+        </aside>
+    </div>
+    {% else %}
+    <div class="empty-state">
+        <div class="empty-icon">🛒</div>
+        <h2>Your cart is empty</h2>
+        <p>Looks like you haven’t added anything yet.</p>
+        <a href="{% url 'shop' %}" class="btn btn-primary btn-lg">Start shopping</a>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

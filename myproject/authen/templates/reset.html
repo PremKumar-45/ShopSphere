@@ -1,0 +1,18 @@
+{% extends 'main.html' %}
+{% block title %}Change password – ShopSphere{% endblock %}
+{% block content %}
+<div class="auth-container">
+    <div class="auth-card">
+        <div class="auth-icon"><svg class="ic"><use href="#i-lock"/></svg></div>
+        <h1>Change password</h1>
+        <p class="auth-subtitle">Keep your account secure with a new password</p>
+        <form action="" method="post" class="stack-form">
+            {% csrf_token %}
+            
+            {% include '_form_fields.html' %}
+            <button type="submit" class="btn btn-primary btn-lg btn-block">Update password</button>
+        </form>
+        <p class="auth-footer"><a href="{% url 'profile' %}">&larr; Back to profile</a></p>
+    </div>
+</div>
+{% endblock %}
